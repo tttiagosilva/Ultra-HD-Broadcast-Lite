@@ -1,0 +1,31 @@
+
+name: Build Ultra HD Broadcast Lite (x86)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Compile plugin
+        shell: cmd
+        run: |
+          rc /nologo ultra_hd.rc
+          cl /nologo /O2 /W3 /EHsc /LD ultra_hd.cpp ultra_hd.res /link /DEF:ultra_hd.def /OUT:dsp_ultra_hd.dll user32.lib
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsp-ultra-hd-x86
+          path: dsp_ultra_hd.dll
