@@ -1,0 +1,3 @@
+LIBRARY "dsp_ultra_hd"
+EXPORTS
+    winampDSPGetHeader2

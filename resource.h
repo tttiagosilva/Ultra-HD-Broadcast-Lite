@@ -1,0 +1,3 @@
+#define IDD_CONFIG 101
+#define IDC_ENABLE 1001
+#define IDC_INFO 1002

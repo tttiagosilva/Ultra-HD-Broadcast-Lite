@@ -1,0 +1,15 @@
+#include <windows.h>
+#include "resource.h"
+
+IDD_CONFIG DIALOGEX 0, 0, 190, 82
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Ultra HD Broadcast Lite"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "Ativar nivelamento automatico", IDC_ENABLE, "Button",
+            BS_AUTOCHECKBOX | WS_TABSTOP | WS_CHILD | WS_VISIBLE,
+            10, 12, 165, 12
+    LTEXT "Auto Volume + protecao de pico | DSP leve", IDC_INFO,
+            10, 36, 170, 12
+    DEFPUSHBUTTON "OK", IDOK, 132, 59, 48, 14
+END

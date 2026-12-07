@@ -1,0 +1,32 @@
+ULTRA HD BROADCAST LITE - PACOTE PARA COMPILACAO ONLINE
+
+Este pacote contem o codigo-fonte inicial e um workflow do GitHub Actions para
+compilar uma DLL Winamp DSP de 32 bits (x86) em um runner Windows.
+
+IMPORTANTE:
+- Este pacote ainda NAO contem a DLL compilada.
+- A compilacao bem-sucedida nao garante compatibilidade com RadioBOSS. E necessario
+  testar a DLL na versao exata do RadioBOSS, em ambiente de teste e com volume baixo.
+- O codigo e um prototipo RMS simples, nao e EBU R128, nao e true-peak com oversampling
+  e nao substitui um processador de broadcast completo.
+- O formato/classic Winamp DSP deve ser aceito pelo RadioBOSS. Se nao for listado,
+  sera necessario ajustar a interface.
+- Nao instale a DLL em transmissao ao vivo antes de validar.
+
+COMO USAR NO GITHUB:
+1. Crie um repositorio publico novo no GitHub (por exemplo Ultra-HD-Broadcast-Lite).
+2. Extraia este ZIP no computador.
+3. Envie os arquivos da pasta do projeto para a raiz do repositorio.
+4. O arquivo de workflow precisa ficar exatamente em:
+   .github/workflows/build.yml
+   No GitHub, se o envio da pasta oculta .github nao funcionar, use Add file >
+   Create new file e digite .github/workflows/build.yml como nome. Cole o conteudo
+   do arquivo build.yml que esta neste pacote.
+5. Clique em Actions no repositorio.
+6. Abra Build Ultra HD Broadcast Lite (x86) e clique em Run workflow.
+7. Quando terminar, abra a execucao e baixe o artefato dsp-ultra-hd-x86.
+8. Dentro do ZIP do artefato estara dsp_ultra_hd.dll.
+
+O workflow usa o ambiente MSVC hospedado pelo GitHub. Nao e necessario instalar
+Visual Studio no computador local. O uso de runners hospedados depende dos limites
+e politicas atuais do GitHub para sua conta e repositorio.
